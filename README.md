@@ -121,7 +121,6 @@ Average time per trade: 1.671 us
 Trades per second: 598353.702
 ```
 
-`[INSERT SCREENSHOT OF RELEASE BUILD OUTPUT HERE]`
 
 ## Design Decisions
 
