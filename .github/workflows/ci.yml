@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Configure (Release)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Generate 1M-row sample data
+        run: python3 generate_sample_data.py
+
+      - name: Run Atlas and check every row is processed
+        run: |
+          ./build/atlas sample_trades.csv | tee output.txt
+          grep -q "Total trades processed: 1000000" output.txt
+
+      - name: Check Windows (CRLF) line endings are accepted
+        run: |
+          sed 's/$/\r/' sample_trades.csv > sample_trades_crlf.csv
+          ./build/atlas sample_trades_crlf.csv > output_crlf.txt
+          grep -q "Total trades processed: 1000000" output_crlf.txt

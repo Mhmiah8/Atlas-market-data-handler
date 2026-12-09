@@ -1,5 +1,7 @@
 # Atlas - Market Data Handler
 
+[![CI](https://github.com/Mhmiah8/Atlas-market-data-handler/actions/workflows/ci.yml/badge.svg)](https://github.com/Mhmiah8/Atlas-market-data-handler/actions/workflows/ci.yml)
+
 A low-latency market data ingestion and order book management system designed for quantitative research workflows. Atlas processes raw tick data, maintains a coherent real-time order book, and surfaces derived analytics such as VWAP, rolling averages, and spread for downstream strategy development.
 
 ## Why Atlas Exists
@@ -66,6 +68,13 @@ cmake --build build --config Debug
 cmake --build build --config Release
 ```
 
+On Linux and macOS, configure a Release build in one step instead:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+```
+
 On single-configuration generators, the executable is typically available at `build/atlas`. Visual Studio multi-configuration builds place it under `build/Debug/atlas.exe` or `build/Release/atlas.exe` on Windows.
 
 ## Usage
@@ -88,17 +97,26 @@ Run Atlas against the generated data:
 .\build\Release\atlas.exe sample_trades.csv
 ```
 
+On Linux or macOS:
+
+```bash
+./build/atlas sample_trades.csv
+```
+
+Both Windows (CRLF) and Unix (LF) line endings are accepted.
+
 The executable reports progress every 100,000 valid trades and prints a final summary containing the order book state, rolling average, VWAP, and processing metrics.
 
 ## Performance
 
-Release build, 1M trades:
+Release build, 1M trades from `sample_trades.csv`:
 
-- Processing time: 1.67 seconds
-- Throughput: 598,353 trades/sec
-- Average per-trade processing: 1.67 microseconds
+| Environment | Processing time | Throughput | Per trade |
+|---|---|---|---|
+| Ubuntu 24.04, g++ 13.3, 4 vCPU Intel Xeon @ 2.30GHz (Dec 2026, 5 runs) | 75–78 ms | ~13 million trades/sec | ~0.08 µs |
+| Windows, Visual Studio Release (original run, output below) | 1.67 s | 598,353 trades/sec | 1.67 µs |
 
-The benchmark was run against `sample_trades.csv`. Results depend on compiler, build configuration, storage, operating system, and hardware.
+Timings cover parsing and order book updates for the whole file, including the progress output every 100,000 rows. Processing is single-threaded. Results depend on compiler, build configuration, storage, operating system, and hardware.
 
 ### Release output
 

@@ -84,6 +84,10 @@ int main(int argc, char* argv[]) {
     std::size_t row_number = 0;
     while (std::getline(input, line)) {
         ++row_number;
+        // Accept Windows (CRLF) line endings on every platform.
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         if (row_number == 1 && line == "timestamp_ms,price,quantity,is_buy") {
             continue;
         }
