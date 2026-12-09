@@ -13,7 +13,7 @@ def generate_sample_data():
     timestamp_ms = int(time.time() * 1000)
 
     with open(OUTPUT_FILE, "w", newline="", encoding="ascii") as output:
-        writer = csv.writer(output)
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow(("timestamp_ms", "price", "quantity", "is_buy"))
 
         for row_number in range(1, ROW_COUNT + 1):
