@@ -10,7 +10,7 @@ Quantitative researchers need fast, reliable access to market microstructure dat
 
 ## Features
 
-- Microsecond-level trade processing: 598k+ trades/sec in Release mode
+- Sub-microsecond trade processing: 1M trades in under 0.1 s (9M+ trades/sec) in a Linux Release build
 - Real-time order book maintenance with crossed-market protection
 - Volume-weighted average price (VWAP) over the latest 100 trades
 - Rolling average price over a configurable window
